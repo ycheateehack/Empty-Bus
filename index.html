@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empty-Bus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+    <!-- Tela: entrar e cadastrar (#entrar) -->
+    <main id="tela-entrar" class="container-app tela-auth" hidden>
+        <header class="cabecalho-auth">
+            <div class="logo-auth"><i class="fa-solid fa-bus"></i></div>
+            <h1>Empty-Bus</h1>
+            <p>Acompanhe suas linhas em tempo real</p>
+        </header>
+
+        <div class="cartao-auth">
+            <div class="abas" role="tablist">
+                <button type="button" class="aba ativa" role="tab" id="aba-entrar" aria-selected="true" aria-controls="form-entrar">Entrar</button>
+                <button type="button" class="aba" role="tab" id="aba-cadastrar" aria-selected="false" aria-controls="form-cadastrar">Cadastrar</button>
+            </div>
+
+            <p id="mensagem-auth" class="mensagem-auth" role="status" aria-live="polite" hidden></p>
+
+            <!-- ENTRAR -->
+            <form id="form-entrar" class="form-auth" role="tabpanel" aria-labelledby="aba-entrar" novalidate>
+                <div class="campo">
+                    <label for="entrar-email">E-mail</label>
+                    <input type="email" id="entrar-email" name="email" autocomplete="email" placeholder="voce@email.com" required>
+                    <small class="erro" data-erro-de="email"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="entrar-senha">Senha</label>
+                    <div class="senha-wrap">
+                        <input type="password" id="entrar-senha" name="senha" autocomplete="current-password" placeholder="Sua senha" required>
+                        <button type="button" class="alternar-senha" aria-label="Mostrar senha"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                    <small class="erro" data-erro-de="senha"></small>
+                </div>
+
+                <label class="lembrar">
+                    <input type="checkbox" name="lembrar"> Manter conectado
+                </label>
+
+                <small class="erro erro-form" data-erro-de="form"></small>
+                <button type="submit" class="botao-enviar">Entrar</button>
+            </form>
+
+            <!-- CADASTRAR -->
+            <form id="form-cadastrar" class="form-auth" role="tabpanel" aria-labelledby="aba-cadastrar" novalidate hidden>
+                <div class="campo">
+                    <label for="cad-nome">Nome</label>
+                    <input type="text" id="cad-nome" name="nome" autocomplete="name" placeholder="Seu nome" required>
+                    <small class="erro" data-erro-de="nome"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="cad-email">E-mail</label>
+                    <input type="email" id="cad-email" name="email" autocomplete="email" placeholder="voce@email.com" required>
+                    <small class="erro" data-erro-de="email"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="cad-senha">Senha</label>
+                    <div class="senha-wrap">
+                        <input type="password" id="cad-senha" name="senha" autocomplete="new-password" placeholder="Mínimo 8 caracteres, letras e números" required>
+                        <button type="button" class="alternar-senha" aria-label="Mostrar senha"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                    <small class="erro" data-erro-de="senha"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="cad-confirmar">Confirmar senha</label>
+                    <input type="password" id="cad-confirmar" name="confirmar" autocomplete="new-password" placeholder="Repita a senha" required>
+                    <small class="erro" data-erro-de="confirmar"></small>
+                </div>
+
+                <small class="erro erro-form" data-erro-de="form"></small>
+                <button type="submit" class="botao-enviar">Criar conta</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Tela: mapa (#mapa) -->
+    <div id="tela-mapa" class="container-app tela-mapa" hidden>
+        <div class="visao-mapa">
+            <div class="mapa-fundo"></div>
+
+            <div class="barra-busca">
+                <button type="button" class="botao-icone" id="botao-sair" aria-label="Sair da conta" title="Sair da conta">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+                <input type="text" placeholder="Buscar parada ou linha de ônibus..." aria-label="Buscar parada ou linha de ônibus">
+                <button type="button" class="botao-icone" id="botao-limpar" aria-label="Limpar busca"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="controles-flutuantes">
+                <button type="button" class="botao-controle" id="botao-localizar" aria-label="Minha localização"><i class="fa-solid fa-location-crosshairs"></i></button>
+                <button type="button" class="botao-controle" id="botao-camada" aria-label="Alternar camada do mapa"><i class="fa-solid fa-layer-group"></i></button>
+            </div>
+        </div>
+
+        <div class="painel-inferior">
+            <div class="alca"></div>
+            <div class="grade-acoes">
+                <button type="button" class="botao-painel" id="botao-favoritos">
+                    <i class="fa-regular fa-star"></i> Favoritos
+                </button>
+                <button type="button" class="botao-painel" id="botao-paradas">
+                    <i class="fa-solid fa-bus"></i> Paradas
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="js/autenticacao.js"></script>
+    <script src="js/entrar.js"></script>
+    <script src="js/mapa.js"></script>
+    <script src="js/localizacao.js"></script>
+</body>
+</html>
